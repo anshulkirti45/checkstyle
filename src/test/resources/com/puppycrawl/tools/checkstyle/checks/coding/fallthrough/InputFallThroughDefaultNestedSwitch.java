@@ -103,4 +103,34 @@ public class InputFallThroughDefaultNestedSwitch
             break;
         }
     }
+
+    void nestedSwitchWithoutDefault(int outer, int inner) {
+        switch (outer) {
+            case 1:
+                switch (inner) {
+                    case 0:
+                        return;
+                }
+            case 2: // violation 'Fall through from previous branch of the switch statement.'
+                return;
+            default:
+                return;
+        }
+    }
+
+    void nestedSwitchWithNonTerminatingDefault(int outer, int inner) {
+        switch (outer) {
+            case 1:
+                switch (inner) {
+                    case 0:
+                        return;
+                    default:
+                        break;
+                }
+            case 2: // violation 'Fall through from previous branch of the switch statement.'
+                return;
+            default:
+                return;
+        }
+    }
 }

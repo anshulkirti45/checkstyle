@@ -75,6 +75,8 @@ public class FallThroughCheckTest extends AbstractModuleTestSupport {
             "34:13: " + getCheckMessage(MSG_FALL_THROUGH),
             "93:13: " + getCheckMessage(MSG_FALL_THROUGH),
             "101:9: " + getCheckMessage(MSG_FALL_THROUGH),
+            "114:13: " + getCheckMessage(MSG_FALL_THROUGH),
+            "130:13: " + getCheckMessage(MSG_FALL_THROUGH),
         };
         verifyWithInlineConfigParser(
                 getPath("InputFallThroughDefaultNestedSwitch.java"),
@@ -527,10 +529,11 @@ public class FallThroughCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testLabeledBreak() throws Exception {
         final String[] expected = {
-            "51:17: " + getCheckMessage(MSG_FALL_THROUGH),
-            "55:17: " + getCheckMessage(MSG_FALL_THROUGH),
-            "69:17: " + getCheckMessage(MSG_FALL_THROUGH),
-            "78:17: " + getCheckMessage(MSG_FALL_THROUGH),
+                "51:17: " + getCheckMessage(MSG_FALL_THROUGH),
+                "55:17: " + getCheckMessage(MSG_FALL_THROUGH),
+                "69:17: " + getCheckMessage(MSG_FALL_THROUGH),
+                "78:17: " + getCheckMessage(MSG_FALL_THROUGH),
+                "98:17: " + getCheckMessage(MSG_FALL_THROUGH),
         };
         verifyWithInlineConfigParser(
                 getPath("InputFallThroughLabeledBreak.java"),

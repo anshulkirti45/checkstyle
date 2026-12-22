@@ -792,14 +792,20 @@ public final class CheckUtil {
                                        boolean useContinue, Set<String> labels) {
         DetailAST caseGroup = literalSwitchAst.findFirstToken(TokenTypes.CASE_GROUP);
         boolean isTerminated = caseGroup != null;
-        while (isTerminated && caseGroup.getType() != TokenTypes.RCURLY) {
+        boolean hasDefault = false;
+
+        while (caseGroup != null && caseGroup.getType() != TokenTypes.RCURLY) {
             final DetailAST caseBody =
-                caseGroup.findFirstToken(TokenTypes.SLIST);
-            isTerminated = caseBody != null
+                    caseGroup.findFirstToken(TokenTypes.SLIST);
+
+            isTerminated = isTerminated && caseBody != null
                     && isTerminated(caseBody, false, useContinue, labels);
+
+            hasDefault |= caseGroup.findFirstToken(TokenTypes.LITERAL_DEFAULT) != null;
             caseGroup = caseGroup.getNextSibling();
         }
-        return isTerminated;
+
+        return isTerminated && hasDefault;
     }
 
     /**
